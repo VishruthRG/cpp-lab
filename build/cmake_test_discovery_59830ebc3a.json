@@ -1,0 +1,17 @@
+{
+  "tests": 1,
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "Add",
+      "tests": 1,
+      "testsuite": [
+        {
+          "name": "Basic",
+          "file": "\/Users\/vishruthgollahalli\/cpp-hft\/cpp-lab\/tests\/test_add.cpp",
+          "line": 3
+        }
+      ]
+    }
+  ]
+}
