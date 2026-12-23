@@ -1,0 +1,13 @@
+# ninja log v7
+2	1286	1797655465843458913	_deps/googletest-build/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o	fd6b064759288316
+2	1313	1797655465843601369	CMakeFiles/tests.dir/tests/test_add.cpp.o	27cc608feb4f9bae
+2	1459	1797655465843745658	_deps/googletest-build/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o	f715f77286c29093
+2	2024	1797655465843309082	_deps/googletest-build/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o	47f3fa4cb1183825
+2	3290	1797655465843013795	_deps/googletest-build/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o	622548f63a285079
+3291	5831	1797655469131793666	lib/libgtest.a	38aefa2c5f83310
+5831	5872	1797655471672359718	lib/libgtest_main.a	2fc6f460164925a8
+5831	5874	1797655471672123888	lib/libgmock.a	cfd1235c984bcb0d
+5874	5915	1797655471715390301	lib/libgmock_main.a	ed294e13748ec368
+5872	6671	1797655472509854569	tests	717e6db9cc962106
+5872	6671	1797655472509854569	tests_e3b0c442_tests.cmake	717e6db9cc962106
+5872	6671	1797655472509854569	/Users/vishruthgollahalli/cpp-hft/cpp-lab/build/tests_e3b0c442_tests.cmake	717e6db9cc962106

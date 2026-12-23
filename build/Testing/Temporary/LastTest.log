@@ -1,0 +1,30 @@
+Start testing: Dec 19 10:14 IST
+----------------------------------------------------------
+1/1 Testing: Add.Basic
+1/1 Test: Add.Basic
+Command: "/Users/vishruthgollahalli/cpp-hft/cpp-lab/build/tests" "--gtest_filter=Add.Basic" "--gtest_also_run_disabled_tests"
+Directory: /Users/vishruthgollahalli/cpp-hft/cpp-lab/build
+"Add.Basic" start time: Dec 19 10:14 IST
+Output:
+----------------------------------------------------------
+Running main() from /Users/vishruthgollahalli/cpp-hft/cpp-lab/build/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = Add.Basic
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from Add
+[ RUN      ] Add.Basic
+[       OK ] Add.Basic (0 ms)
+[----------] 1 test from Add (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"Add.Basic" end time: Dec 19 10:14 IST
+"Add.Basic" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 19 10:14 IST
