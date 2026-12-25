@@ -3,13 +3,14 @@
 #include<stdexcept>
 #include<algorithm>
 #include<initializer_list>
-
+#include<utility>
 
 template<typename T>
 class Vector {
     private:
         T* elem = nullptr;
         int sz = 0;
+        int cap = 0;
     public:
         Vector() =default;
         
@@ -19,12 +20,14 @@ class Vector {
             }
             elem = new T[i];
             sz = i;
+            cap = i;
         }
 
         Vector(std::initializer_list<T> lst) {
             elem = new T[lst.size()];
             sz = static_cast<int>(lst.size());
             std::copy(lst.begin(), lst.end(), elem);
+            cap = sz;
         }
 
         Vector(const Vector& a) {
@@ -33,6 +36,7 @@ class Vector {
                 elem[i] = a.elem[i];
             }
             sz = a.sz;
+            cap = sz;
         }
 
         Vector& operator=(const Vector& a) {
@@ -43,6 +47,7 @@ class Vector {
             delete[] elem;
             elem = new_elem;
             sz = a.sz;
+            cap = sz;
 
             return *this;
         }
@@ -50,9 +55,11 @@ class Vector {
         Vector(Vector&& a) noexcept {
             elem = a.elem;
             sz = a.sz;
+            cap = a.cap;
 
             a.elem = nullptr;
             a.sz = 0;
+            a.cap = 0;
         }
 
         Vector& operator=(Vector&& a) noexcept {
@@ -60,9 +67,11 @@ class Vector {
                 delete[] elem;
                 elem = a.elem;
                 sz = a.sz;
+                cap = a.cap;
 
                 a.elem = nullptr;
                 a.sz = 0;
+                a.cap = 0;
             }
             return *this;
         }
@@ -100,6 +109,33 @@ class Vector {
             return elem + sz;
         }
 
+        void reserve(int i) {
+            if (i <= cap) {
+                return;
+            }
+            else {
+                T* new_loc = new T[i];
+                for(int j = 0; j < sz; j++) {
+                    new_loc[j] = std::move(elem[j]);
+                }
+                delete[] elem;
+                elem = new_loc;
+                cap = i;
+            }
+        }
+
+        void push_back(const T& x) {
+            T tmp = x;
+            if (cap == sz) {
+                reserve(cap == 0 ? 1 : cap * 2);
+            }
+            elem[sz] = tmp;
+            sz += 1;
+        }
+
+        int capacity() {
+            return cap;
+        }
 
 };
 
@@ -130,4 +166,17 @@ int main() {
     }
 
     std::cout << "\n";
+
+    Vector<int> v;
+    for (int i = 0; i < 10; i++) {
+        v.push_back(i);
+        std::cout << v[i] << ' ' << v.size() << ' ' << v.capacity() << '\n';
+    }
+
+    Vector<int> b = std::move(v);
+    v.push_back(5);                                   // using a moved-from vector
+    std::cout << v[0] << ' ' << v.size() << '\n';     // 5 1
+
+    v.push_back(v[0]);
+    std::cout << v[0] << ' ' << v.size() << '\n';
 }
