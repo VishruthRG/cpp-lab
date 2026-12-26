@@ -1,63 +1,9 @@
 #include<iostream>
-
-template<typename T>
-class UPTR {
-    private:
-        T* uptr = nullptr;
-    public:
-        UPTR() =default;
-
-        explicit UPTR(T* x) {
-            uptr = x;
-        }
-
-        UPTR(const UPTR& x) =delete;
-
-        UPTR& operator=(const UPTR& x) =delete;
-
-        UPTR(UPTR&& x) noexcept {
-            uptr = x.uptr;
-            x.uptr = nullptr;
-        }
-
-        UPTR& operator=(UPTR&& x) noexcept {
-            if (this != &x) {
-                delete uptr;
-                uptr = x.uptr;
-                x.uptr = nullptr;
-            }
-            return *this;
-        }
-
-        T& operator*() const {
-            return *uptr;
-        }
-
-        T* operator->() const {
-            return uptr;
-        }
-
-        explicit operator bool() const {
-            return uptr != nullptr;
-        }
-
-        T* release() {
-            T* loc = uptr;
-            uptr = nullptr;
-            return loc;
-        }
-
-        void reset(T* p = nullptr) {
-            T* loc = uptr;
-            uptr = p;
-            delete loc;
-        }
-
-
-        ~UPTR() {
-            delete uptr;
-        }
-};
+#include<string>
+#include<cstdio>
+#include<utility>
+#include <gtest/gtest.h>
+#include "unique-ptr.hpp"
 
 int main() {
     UPTR<std::string> s(new std::string{"AAPL"});
@@ -70,4 +16,7 @@ int main() {
     int* raw = p.release();
     std::cout << *raw << ' ' << (p ? "full" : "empty") << '\n';   // 2 empty
     delete raw;                                   // now it's our job
+    UPTR<FILE, FileCloser> f(std::fopen("t.txt", "w"));
+    if (f) std::fputs("hello\n", f.get());
+    UPTR<FILE, FileCloser> g = std::move(f);   // only g should close the file
 }

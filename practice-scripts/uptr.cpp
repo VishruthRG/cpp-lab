@@ -1,5 +1,6 @@
 #include<iostream>
 
+
 template<typename T>
 class UPTR {
     private:
@@ -12,7 +13,8 @@ class UPTR {
         }
 
         UPTR(const UPTR& x) =delete;
-        UPTR& operator=(const UPTR& x) =delete;
+
+        UPTR& operator=(const UPTR& x) = delete;
 
         UPTR(UPTR&& x) noexcept {
             uptr = x.uptr;
@@ -55,9 +57,6 @@ class UPTR {
         ~UPTR() {
             delete uptr;
         }
-
-
-
 };
 
 int main() {
